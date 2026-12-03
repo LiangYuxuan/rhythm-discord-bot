@@ -3,7 +3,12 @@
 import assert from 'node:assert';
 
 import 'dotenv/config';
-import { Client, Events, GatewayIntentBits } from 'discord.js';
+import {
+    Client,
+    Events,
+    GatewayIntentBits,
+    MessageFlags,
+} from 'discord.js';
 
 import commands from './commands/index.ts';
 
@@ -34,9 +39,9 @@ client.on(Events.InteractionCreate, (interaction) => {
         .catch(async (error: unknown) => {
             console.error(error);
             if (interaction.replied || interaction.deferred) {
-                await interaction.followUp({ content: 'There was an error while executing this command!', ephemeral: true });
+                await interaction.followUp({ content: 'There was an error while executing this command!', flags: MessageFlags.Ephemeral });
             } else {
-                await interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true });
+                await interaction.reply({ content: 'There was an error while executing this command!', flags: MessageFlags.Ephemeral });
             }
         });
 });
